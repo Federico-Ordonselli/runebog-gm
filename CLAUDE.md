@@ -1923,6 +1923,9 @@ Non negoziabili; se tocchi queste aree, mantienili:
   rimasti sono diventati superflui. Se cambi gli overrides: npm NON li riapplica a
   risoluzioni già nel lockfile — va rigenerato (`rm -rf node_modules
   package-lock.json && npm install`).
+- `desktop/package.json` ha un override suo: `tar ^8.0.2`. electron-builder 26 e node-gyp
+  chiedono `tar ^7`, che non ha una versione corretta, e Dependabot da solo non può
+  risolverlo. Si toglie quando electron-builder chiede `tar` 8.
 - **TypeScript 7 non si può ancora adottare** (provato il 26 nov 2026): è il
   compilatore nativo e il pacchetto `typescript` non esporta più l'API JS classica
   (solo `version.cjs` e un'API `unstable`). Next la usa per leggere `paths` da
